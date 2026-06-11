@@ -1,0 +1,32 @@
+seed: 42
+iv_floor: 0.01
+iv_cap: 3.0
+filters:
+  min_bid: 0.01
+  max_relative_spread: 1.0
+  min_days_to_expiry: 1
+  max_days_to_expiry: 730
+  stale_after_minutes: 30
+features:
+  realized_vol_windows: [5, 10, 20]
+  return_windows: [1, 5, 20]
+validation:
+  min_train_dates: 40
+  validation_dates: 10
+  step_dates: 10
+  final_test_dates: 10
+models:
+  ridge:
+    alpha: 1.0
+  xgboost:
+    n_estimators: 250
+    max_depth: 5
+    learning_rate: 0.04
+    subsample: 0.8
+    colsample_bytree: 0.8
+  lightgbm:
+    n_estimators: 250
+    num_leaves: 31
+    learning_rate: 0.04
+    subsample: 0.8
+
